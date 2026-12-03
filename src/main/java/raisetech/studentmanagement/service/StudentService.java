@@ -57,6 +57,17 @@ public class StudentService {
                 repository.registerStudentsCourses(studentsCourses);
 
             }}
+
+    }
+    public StudentDetail searchStudent(int id) {
+        StudentDetail studentDetail = new StudentDetail();
+        Student student = repository.searchStudent(id);
+        studentDetail.setStudent(student);
+        return studentDetail;
     }
 
+    @Transactional
+    public void updateStudentDetail(StudentDetail studentDetail) {
+        repository.updateStudent(studentDetail.getStudent());
+    }
 }
