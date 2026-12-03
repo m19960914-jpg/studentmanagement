@@ -5,10 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import raisetech.studentmanagement.controller.converter.StudentConverter;
 import raisetech.studentmanagement.data.Student;
 import raisetech.studentmanagement.data.Students_Courses;
@@ -67,5 +64,25 @@ public String newStudent(Model model) {
     return "redirect:/studentList";
 
 }
+
+    // ① 編集画面を開く処理（新規登録の newStudent と対になるもの）
+    @GetMapping("/student/{id}")
+    public String getStudent(@PathVariable int id, Model model) {
+        // IDをもとに既存の受講生データを1件検索する
+        StudentDetail studentDetail = this.service.searchStudent(id);
+        model.addAttribute("studentDetail", studentDetail);
+        return "updateStudent"; // 作成した編集画面のHTML名
+    }
+
+    // ② 更新を実行する処理（新規登録の resisterStudent と対になるもの）
+    @PostMapping("/updateStudent")
+    public String updateStudent(@ModelAttribute StudentDetail studentDetail, BindingResult result) {
+        if (result.hasErrors()) {
+            return "updateStudent";
+        }
+        // 既存データを上書き更新する
+        this.service.updateStudentDetail(studentDetail);
+        return "redirect:/studentList"; // 更新後に一覧画面へ飛ぶ
+    }
 
 }
