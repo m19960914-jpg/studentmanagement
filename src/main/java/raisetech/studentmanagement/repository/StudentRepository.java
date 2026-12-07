@@ -28,7 +28,7 @@ public interface StudentRepository {
     void deleteStudent(String name);
 
     /**
-     *全権検索します。
+     * 全権検索します。
      *
      * @return 全権検索した受講生情報の一覧
      */
@@ -41,7 +41,7 @@ public interface StudentRepository {
 
 
     @Select("select * from students where age BETWEEN 30 AND 39")
-    List<Student> search ();
+    List<Student> search();
 
 
     @Select("select * from students_courses where course_name = 'Java'")
@@ -53,9 +53,7 @@ public interface StudentRepository {
     )
 
 
-
-    @Options( useGeneratedKeys = true,keyProperty="id")
-
+    @Options(useGeneratedKeys = true, keyProperty = "id")
     void register(Student student);
 
     @Insert("INSERT INTO students_courses(student_id, course_name, start_date, end_date) " +
@@ -65,12 +63,11 @@ public interface StudentRepository {
 
 
     @Select("select * from students where id = #{id}")
-
-      Student searchStudent(int id);
-
+    Student searchStudent(int id);
 
 
     @Update("UPDATE students SET name = #{name}, kana = #{kana} ," +
-           "nickname = #{nickname}, email = #{email}, region = #{region}, age = #{age}, gender = #{gender}, bikou = #{bikou}" + " WHERE id = #{id}")void updateStudent(Student student);
+            "nickname = #{nickname}, email = #{email}, region = #{region}, age = #{age}, gender = #{gender}, bikou = #{bikou}" + " WHERE id = #{id}")
+    void updateStudent(Student student);
 
 }
