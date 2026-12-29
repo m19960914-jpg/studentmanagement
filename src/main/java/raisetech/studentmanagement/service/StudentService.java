@@ -62,7 +62,9 @@ public class StudentService {
     public StudentDetail searchStudent(int id) {
         StudentDetail studentDetail = new StudentDetail();
         Student student = repository.searchStudent(id);
+        List<Students_Courses> studentsCourses = repository.searchStudentsCourses(student.getId());
         studentDetail.setStudent(student);
+        studentDetail.setStudentsCourses(studentsCourses);
         return studentDetail;
     }
 

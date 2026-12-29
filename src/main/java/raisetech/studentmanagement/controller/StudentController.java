@@ -81,7 +81,7 @@ public String newStudent(Model model) {
             return "updateStudent";
         }
         // 既存データを上書き更新する
-        this.service.updateStudentDetail(studentDetail);
+        service.updateStudentDetail(studentDetail);
         return "redirect:/studentList"; // 更新後に一覧画面へ飛ぶ
     }
 
