@@ -21,8 +21,8 @@ public interface StudentRepository {
     @Insert("insert student values (#{name},#{age})")
     void registerStudent(String name, int age);
 
-    @Update("update student set age = #{age} where name = #{name}")
-          void updateStudent(String name, int age);
+    /*@Update("update student set age = #{age} where name = #{name}")
+          void updateStudent(String name, int age);*/
 
     @Delete("delete from  student  where name = #{name}")
     void deleteStudent(String name);
@@ -62,5 +62,15 @@ public interface StudentRepository {
             "VALUES(#{studentId}, #{courseName}, #{startDate}, #{endDate})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     void registerStudentsCourses(Students_Courses studentsCourses);
+
+
+    @Select("select * from students where id = #{id}")
+
+      Student searchStudent(int id);
+
+
+
+    @Update("UPDATE students SET name = #{name}, kana = #{kana} ," +
+           "nickname = #{nickname}, email = #{email}, region = #{region}, age = #{age}, gender = #{gender}, bikou = #{bikou}" + " WHERE id = #{id}")void updateStudent(Student student);
 
 }
