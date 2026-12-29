@@ -2,55 +2,66 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>受講生更新</title>
+    <title>受講生詳細</title>
 </head>
 <body>
 
-<th>受講生更新</th>
+<h1>受講生詳細</h1>
 
-<form th:action ="@{/updateStudent}" th:object="${studentDetail}" method="post">
-  <input type="hidden" th:field="*{student.id}"/>
-  <div>
-    <label for="name">名前:</label>
-    <input type="text" id="name" th:field="*{student.name}" required />
-  </div>
-  <div>
-    <label for="kana">カナ名:</label>
-    <input type="text" id="kana" th:field="*{student.kana}" required />
-  </div>
-  <div>
-    <label for="kana">ニックエーム:</label>
-    <input type="text" id="nickname" th:field="*{student.nickname}" required />
-  </div>
-  <div>
-    <label for="email">メールアドレス:</label>
-    <input type="email" id="email" th:field="*{student.email}" required />
-  </div>
-  <div>
-    <label for="region">地域:</label>
-    <input type="text" id="region" th:field="*{student.region}" />
-  </div>
-  <div>
-    <label for="age">年齢:</label>
-    <input type="number" id="age" th:field="*{student.age}" />
-  </div>
-  <div>
-    <label for="gender">性別:</label>
-    <input type="text" id="gender" th:field="*{student.gender}" />
-  </div>
-  <div>
-    <label for="bikou">備考:</label>
-    <input type="text" id="bikou" th:field="*{student.bikou}" />
-  </div>
+<form th:action="@{/updateStudent}" th:object="${studentDetail}" method="post">
+    <input type="hidden" th:field="*{student.id}"/>
+    <div>
+        <label for="name">名前:</label>
+        <input type="text" id="name" th:field="*{student.name}" required/>
+    </div>
+    <div>
+        <label for="kana">カナ名:</label>
+        <input type="text" id="kana" th:field="*{student.kana}" required/>
+    </div>
+    <div>
+        <label for="nickname">ニックエーム:</label>
+        <input type="text" id="nickname" th:field="*{student.nickname}" required/>
+    </div>
+    <div>
+        <label for="email">メールアドレス:</label>
+        <input type="email" id="email" th:field="*{student.email}" required/>
+    </div>
+    <div>
+        <label for="region">地域:</label>
+        <input type="text" id="region" th:field="*{student.region}"/>
+    </div>
+    <div>
+        <label for="age">年齢:</label>
+        <input type="number" id="age" th:field="*{student.age}"/>
+    </div>
+    <div>
+        <label for="gender">性別:</label>
+        <input type="text" id="gender" th:field="*{student.gender}"/>
+    </div>
+    <div>
+        <label for="bikou">備考:</label>
+        <input type="text" id="bikou" th:field="*{student.bikou}"/>
+    </div>
 
-<!--  <div>
-    <label for="courseName">コース名:</label>
-    <input type="text" id="courseName" th:field="*{studentsCourses[0].courseName}" />
-  </div>-->
+    <div>
+        <label for="deleted">キャンセル:</label>
+        <input type="checkbox" id="deleted" th:field="*{student.deleted}" />
+      </div>
 
-  <div>
-    <button type="submit"> 更新</button>
-  </div>
+    <div th:each="course, stat : *{studentsCourses}">
+        <label for="studentCourseId"
+               th:for="studentCourse.__${stat.index}__.id">受講コースID: </label>
+        <input type="text" id="studentCourseId" th:id="studentCourse.__${stat.index}__.id"
+               th:field="*{studentsCourses[__${stat.index}__].id}"/>
+        <label for="courseName"
+               th:for="studentCourse.__${stat.index}__.courseName">受講コース名: </label>
+        <input type="text" id="courseName" th:id="studentCourse.__${stat.index}__.courseName"
+               th:field="*{studentsCourses[__${stat.index}__].courseName}"/>
+    </div>
+
+    <div>
+        <button type="submit"> 更新</button>
+    </div>
 </form>
 </body>
 </html>

@@ -15,9 +15,9 @@ import raisetech.studentmanagement.repository.StudentRepository;
 @RestController
 public class StudentmanagementApplication {
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
         //localhost:8080
-        SpringApplication.run(StudentmanagementApplication.class,args);
+        SpringApplication.run(StudentmanagementApplication.class, args);
 
     }
 
